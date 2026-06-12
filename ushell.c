@@ -152,11 +152,11 @@ int main(){
         int fd;
         if(!strcmp(args[c],">")){
           fd = open(args[c+1],O_WRONLY | O_CREAT | O_TRUNC, 0666);
-          dup2(fd,1);
+          dup2(fd,STDOUT_FILENO);
         }
         if(!strcmp(args[c],"<")){
           fd = open(args[c+1],O_RDONLY);
-          dup2(fd,0);
+          dup2(fd,STDIN_FILENO);
         }
         close(fd);
         args[c]=NULL;
